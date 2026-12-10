@@ -159,7 +159,7 @@ function show_text($input_text)
       $tag_name = mb_substr($line_text, $pos_tag_b + 1, $pos_tag_e - $pos_tag_b - 1);
 
       //  タグの名前にhtml付けたやつ
-      $tag_code = ("<form action=\"index.php\"  method=\"post\"><input type=\"hidden\" name=\"test\" value=\"" . $tag_name . "\" /><input type=\"hidden\" name=\"LoadMore\" value=\"0\" /><input type=\"submit\" value=\"" . $tag_name . "\"></form>");
+      $tag_code = ("<form action=\"index.php\"  method=\"post\"><input type=\"hidden\" name=\"key\" value=\"" . $tag_name . "\" /><input type=\"hidden\" name=\"LoadMore\" value=\"0\" /><input type=\"submit\" value=\"" . $tag_name . "\"></form>");
 
       //  タグの前にあるテキスト
       $tag_before = mb_substr($line_text, 0, $pos_tag_b);
@@ -180,9 +180,13 @@ function show_text($input_text)
 }
 function show_prev_page($now_page, $tag)
 {
+  $tag = $_GET['key'] ?? 'xxx';
+  $now_page = isset($_GET['LoadMore']) ? (int) $_GET['LoadMore'] : 0;
+
   echo ("<span>");
-  echo ("<form action=\"\"  method=\"post\">");
-  echo ("<input type=\"hidden\" name=\"test\" value=\"" . $tag . "\" />");
+  // echo ("<form action=\"\"  method=\"post\">");
+  echo ("<form action=\"\"  method=\"get\">");
+  echo ("<input type=\"hidden\" name=\"key\" value=\"" . $tag . "\" />");
   echo ("<input type=\"hidden\" name=\"LoadMore\" value=\"" . ($now_page - 1) . "\" />");
   echo ("<label id=\"prev-label\"  for=\"prev_arrow\">← " . $now_page . "</lavel>");
   echo ("<input id=\"prev_arrow\"  type=\"submit\" value=\"" . ($now_page - 1) . "\">");
@@ -192,9 +196,14 @@ function show_prev_page($now_page, $tag)
 
 function show_next_page($now_page, $tag)
 {
+
+  $tag = $_GET['key'] ?? 'xxx';
+  $now_page = isset($_GET['LoadMore']) ? (int) $_GET['LoadMore'] : 0;
+
   echo ("<span>");
-  echo ("<form action=\"\"  method=\"post\">");
-  echo ("<input type=\"hidden\" name=\"test\" value=\"" . $tag . "\" />");
+  // echo ("<form action=\"\"  method=\"post\">");
+  echo ("<form action=\"\"  method=\"get\">");
+  echo ("<input type=\"hidden\" name=\"key\" value=\"" . $tag . "\" />");
   echo ("<input type=\"hidden\" name=\"LoadMore\" value=\"" . ($now_page + 1) . "\" />");
   echo ("<label id=\"next-label\"  for=\"next_arrow\">→ " . $now_page + 2 . "</lavel>");
   echo ("<input id=\"next_arrow\" type=\"submit\" value=\"" . ($now_page + 1) . "\">");
@@ -249,6 +258,7 @@ function show_next_page($now_page, $tag)
 
         <?php
 
+
         $url_all = "https://scrapbox.io/api/pages/ryko-ryko/?sort=created&limit=1000";
         // 新しい cURL セッションを初期化
         // コネクションを開く
@@ -275,6 +285,10 @@ function show_next_page($now_page, $tag)
 
         <?php
 
+        //
+        //  検索で使われるtagのキーワード(タイトル)を取得
+        //
+        
         $url_tags = "https://scrapbox.io/api/pages/ryko-ryko/tags";
         // 新しい cURL セッションを初期化します
         // コネクションを開く
@@ -289,9 +303,14 @@ function show_next_page($now_page, $tag)
         // タイトルを表示
         $lines = $decodedResults_tags->lines;
 
+        //
+        //  [最新]ボタンを作る
+        //
+        
         echo ("<span>");
-        echo ("<form action=\"\"  method=\"post\">");
-        echo ("<input type=\"hidden\" name=\"test\" value=\"xxx\" />");
+        // echo ("<form action=\"\"  method=\"post\">");
+        echo ("<form action=\"\"  method=\"get\">");
+        echo ("<input type=\"hidden\" name=\"key\" value=\"xxx\" />");
         echo ("<input type=\"hidden\" name=\"LoadMore\" value=\"" . $now_page . "\" />");
         echo ("<label for=\"created\" class=\"tag-label\">最新</label>");
         echo ("<input class=\"hidden-button\" id=\"created\"  type=\"submit\" value=\"created\">");
@@ -299,16 +318,19 @@ function show_next_page($now_page, $tag)
         echo ("</form>");
         echo ("</span>");
 
-
+        //
+        //  tagのリスト(ボタン)を作る
+        //
+        
         for ($i = 1; $i < count($lines); $i++) {
           $tag_name = preg_replace('/\[|\]/', "", $lines[$i]->text);
 
           echo ("<span>");
-          echo ("<form action=\"\"  method=\"post\">");
-          echo ("<input type=\"hidden\" name=\"test\" value=\"" . $tag_name . "\" />");
+          echo ("<form action=\"\"  method=\"get\">");
+          echo ("<input type=\"hidden\" name=\"key\" value=\"" . $tag_name . "\" />");
           echo ("<input type=\"hidden\" name=\"LoadMore\" value=\"" . $now_page . "\" />");
           echo ("<label for=\"" . $tag_name . "\" class=\"tag-label\">" . $tag_name . "</label>");
-          echo ("<input class=\"hidden-button\" id=\"" . $tag_name . "\"  type=\"submit\" value=\"" . $tag_name . "\">");
+          echo ("<input class=\"hidden-button\" id=\"" . $tag_name . "\"  type=\"submit\">");
           echo ("</form>");
           echo ("</span>");
         }
@@ -324,13 +346,22 @@ function show_next_page($now_page, $tag)
         <p>
           <?php
 
-          if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+          // if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+          if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
-            if (array_key_exists('test', $_POST)) {
+            // if (array_key_exists('key', $_POST)) {
+            if (array_key_exists('key', $_GET)) {
 
-              $tag = htmlspecialchars($_POST['test'], ENT_QUOTES);
-              $now_page = htmlspecialchars($_POST['LoadMore'], ENT_QUOTES);
+              // $tag = htmlspecialchars($_POST['key'], ENT_QUOTES);
+              // $now_page = htmlspecialchars($_POST['LoadMore'], ENT_QUOTES);
+          
+              // パラメータがURLにあれば取得し、なければデフォルト値を設定する（未定義エラー防止）
+              $tag = $_GET['key'] ?? 'xxx';
+              $now_page = isset($_GET['LoadMore']) ? (int) $_GET['LoadMore'] : 0;
 
+              //  
+              //  特定のタグ($tag)による検索結果一覧
+              //
               if (!($tag === "xxx")) {
 
                 // タグの情報をもとに、APIを叩く
@@ -348,6 +379,11 @@ function show_next_page($now_page, $tag)
 
                 $decodedResults_tag = json_decode($html_tag);
                 $pages = $decodedResults_tag->relatedPages->links1hop;
+
+                // pagesを、作成日で並び替える
+                usort($pages, function ($a, $b) {
+                  return ($b->created ?? 0) <=> ($a->created ?? 0);
+                });
 
                 // タグの説明
                 echo ("<div class=\"tag-detail\">");
@@ -392,6 +428,7 @@ function show_next_page($now_page, $tag)
                 echo ("</div>");
 
               } else {
+                //
                 //  全件検索のとき
                 //  $pages = $pages_unpin;
           

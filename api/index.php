@@ -64,8 +64,9 @@ $tag = "";
         <div>
           <?php
           echo ("<span>");
-          echo ("<form action=\"main.php\"   method=\"post\">");
-          echo ("<input type=\"hidden\" name=\"test\" value=\"xxx\" />");
+          // echo ("<form action=\"main.php\"   method=\"post\">");
+          echo ("<form action=\"main.php\"   method=\"get\">");
+          echo ("<input type=\"hidden\" name=\"key\" value=\"xxx\" />");
           echo ("<input type=\"hidden\" name=\"LoadMore\" value=\"0\" />");
           echo ("<label for=\"created\" class=\"enter-button\">Enter</label>");
           echo ("<input class=\"hidden-button\" id=\"created\"  type=\"submit\" value=\"created\">");
