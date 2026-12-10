@@ -37,8 +37,6 @@ $tag = "";
 
   <main>
 
-
-
     <article>
 
       <div id="index-warn">
@@ -64,7 +62,6 @@ $tag = "";
         <div>
           <?php
           echo ("<span>");
-          // echo ("<form action=\"main.php\"   method=\"post\">");
           echo ("<form action=\"main.php\"   method=\"get\">");
           echo ("<input type=\"hidden\" name=\"key\" value=\"xxx\" />");
           echo ("<input type=\"hidden\" name=\"LoadMore\" value=\"0\" />");
@@ -84,7 +81,6 @@ $tag = "";
   <footer>
     <a href="https://ryko-ryko.vercel.app/index.html" target="_blank" class="banner-link"><img
         src="/images/banner.png"></a>
-    <button id="back-to-top"></button>
   </footer>
 </body>
 

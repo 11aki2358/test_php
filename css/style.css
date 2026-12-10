@@ -178,6 +178,9 @@ header nav a {
   background-color: var(--type1-main-color);
   font-weight: bold;
   font-size: 1.2rem;
+}
+
+.enter-button {
   padding: .5rem;
 }
 
@@ -185,6 +188,7 @@ header nav a {
 .not-enter-button {
   background-color: black;
   color: white;
+  padding: .5rem;
 }
 
 .not-enter-button:hover,
@@ -630,13 +634,12 @@ footer a[target="_blank"].banner-link {
   border: solid black 2px;
   padding: .5rem;
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   color: black;
 }
 
-.return-button:hover {
-  background-color: var(--type1-main-color);
-  color: black;
+.return-button a {
+  padding: .5rem;
 }
 
 #edit-link {

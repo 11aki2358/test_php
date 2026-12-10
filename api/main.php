@@ -258,7 +258,6 @@ function show_next_page($now_page, $tag)
 
         <?php
 
-
         $url_all = "https://scrapbox.io/api/pages/ryko-ryko/?sort=created&limit=1000";
         // 新しい cURL セッションを初期化
         // コネクションを開く

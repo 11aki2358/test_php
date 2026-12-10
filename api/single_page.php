@@ -217,7 +217,7 @@
 
     <div class="return-area">
       <div class="return-button">
-        <a href="javascript:history.back()">Return</a>
+        <a href="javascript:history.back()">一覧に戻る</a>
       </div>
     </div>
 
