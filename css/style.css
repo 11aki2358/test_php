@@ -634,12 +634,13 @@ footer a[target="_blank"].banner-link {
   border: solid black 2px;
   padding: .5rem;
   font-weight: bold;
-  font-size: 1.5rem;
+  /* font-size: 1.1rem; */
   color: black;
 }
 
 .return-button a {
   padding: .5rem;
+  color: black;
 }
 
 #edit-link {
