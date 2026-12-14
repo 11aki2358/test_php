@@ -215,11 +215,17 @@
       ?>
     </div>
 
-    <div class="return-area">
+    <!-- <div class="return-area">
       <div class="return-button">
         <a href="javascript:history.back()">一覧に戻る</a>
       </div>
+    </div> -->
+
+
+    <div class="ReadMore-area">
+      <button class="ReadMore-button" onclick="javascript:history.back()">一覧に戻る</button>
     </div>
+
 
     <div id="edit-link">
       <?php
@@ -234,15 +240,6 @@
     <button id="back-to-top"></button>
   </footer>
 </body>
-
-<script>
-
-  const backToTop = document.getElementById('back-to-top');
-
-  // トップに戻る
-  backToTop.onclick = function () {
-    window.scrollTo(0, 0);
-  };
-</script>
+<script src="js/general.js"></script>
 
 </html>

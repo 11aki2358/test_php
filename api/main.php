@@ -254,7 +254,30 @@ function show_next_page($now_page, $tag)
     </article>
 
     <article>
+
+      <div id="tag-list-xxx">
+
+        <!-- 
+        [最新]ボタンを作る
+         -->
+        <span>
+          <form action="" method="get">
+            <input type="hidden" name="key" value="xxx" />
+            <input type="hidden" name="LoadMore" value="0" />
+            <label for="created" class="tag-label">最新</label>
+            <input class="hidden-button" id="created" type="submit" value="created">
+          </form>
+        </span>
+        の記事一覧
+
+      </div>
+
+
+
       <div id="tag-list">
+        <span>
+          タグ検索 :
+        </span>
 
         <?php
 
@@ -303,21 +326,6 @@ function show_next_page($now_page, $tag)
         $lines = $decodedResults_tags->lines;
 
         //
-        //  [最新]ボタンを作る
-        //
-        
-        echo ("<span>");
-        // echo ("<form action=\"\"  method=\"post\">");
-        echo ("<form action=\"\"  method=\"get\">");
-        echo ("<input type=\"hidden\" name=\"key\" value=\"xxx\" />");
-        echo ("<input type=\"hidden\" name=\"LoadMore\" value=\"" . $now_page . "\" />");
-        echo ("<label for=\"created\" class=\"tag-label\">最新</label>");
-        echo ("<input class=\"hidden-button\" id=\"created\"  type=\"submit\" value=\"created\">");
-
-        echo ("</form>");
-        echo ("</span>");
-
-        //
         //  tagのリスト(ボタン)を作る
         //
         
@@ -345,15 +353,11 @@ function show_next_page($now_page, $tag)
         <p>
           <?php
 
-          // if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
             // if (array_key_exists('key', $_POST)) {
             if (array_key_exists('key', $_GET)) {
 
-              // $tag = htmlspecialchars($_POST['key'], ENT_QUOTES);
-              // $now_page = htmlspecialchars($_POST['LoadMore'], ENT_QUOTES);
-          
               // パラメータがURLにあれば取得し、なければデフォルト値を設定する（未定義エラー防止）
               $tag = $_GET['key'] ?? 'xxx';
               $now_page = isset($_GET['LoadMore']) ? (int) $_GET['LoadMore'] : 0;
@@ -468,20 +472,12 @@ function show_next_page($now_page, $tag)
   <!-- フッター -->
 
   <footer>
+    <button id="back-to-top"></button>
     <a href="https://ryko-ryko.vercel.app/index.html" target="_blank" class="banner-link"><img
         src="/images/banner.png"></a>
-    <button id="back-to-top"></button>
   </footer>
 </body>
 
-<script>
-
-  const backToTop = document.getElementById('back-to-top');
-
-  // トップに戻る
-  backToTop.onclick = function () {
-    window.scrollTo(0, 0);
-  };
-</script>
+<script src="js/general.js"></script>
 
 </html>

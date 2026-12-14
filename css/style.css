@@ -352,10 +352,25 @@ form {
   display: inline;
 }
 
+#tag-list-xxx {
+  margin: 1rem;
+  padding: 1rem;
+  border-top: dotted black 3px;
+  border-left: dotted black 3px;
+  border-right: solid black 3px;
+
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem .8rem;
+}
+
 #tag-list {
   margin: 1rem;
   padding: 1rem;
   border: dotted black 3px;
+  border-right: solid black 3px;
+  border-bottom: solid black 3px;
 
   margin: 0;
   display: flex;
@@ -595,6 +610,7 @@ footer {
 
 footer #back-to-top {
   display: block;
+  background-color: transparent;
   background-image: url(/images/toTop.svg);
   background-size: 100%;
   border: none;
@@ -605,15 +621,15 @@ footer #back-to-top {
   bottom: 1vh;
   right: 5vw;
   z-index: 9;
+  cursor: pointer;
+  display: none;
 }
 
 footer #back-to-top:hover {
   transform: translateY(0.2vh);
-  /* transform: translateX(0.2vh); */
 }
 
 footer a[target="_blank"].banner-link {
-  /* position: fixed; */
   position: absolute;
   display: block;
   margin-bottom: 2vh;
@@ -623,25 +639,7 @@ footer a[target="_blank"].banner-link {
   z-index: 9;
 }
 
-
-/*  */
-.return-area {
-  display: flex;
-  justify-content: center;
-}
-
-.return-button {
-  border: solid black 2px;
-  padding: .5rem;
-  font-weight: bold;
-  /* font-size: 1.1rem; */
-  color: black;
-}
-
-.return-button a {
-  padding: .5rem;
-  color: black;
-}
+/* single_page */
 
 #edit-link {
   text-align: right;
